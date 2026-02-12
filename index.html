@@ -32,7 +32,18 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:400px;backgro
 .header h1 span{color:var(--text-muted);font-weight:400;margin-left:8px;font-size:13px}
 .header-right{display:flex;align-items:center;gap:16px}
 
-.main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:24px 32px 80px}
+/* TABS */
+.tab-bar{display:flex;gap:4px;padding:20px 32px 0;position:relative;z-index:1;max-width:1440px;margin:0 auto}
+.tab-btn{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;padding:10px 22px;border:1px solid transparent;border-bottom:none;border-radius:var(--radius) var(--radius) 0 0;background:transparent;color:var(--text-muted);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px}
+.tab-btn:hover{color:var(--text-secondary);background:var(--bg-card)}
+.tab-btn.active{background:var(--bg-card);color:var(--accent);border-color:var(--border);position:relative}
+.tab-btn.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--bg-card)}
+.tab-btn svg{width:16px;height:16px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 32px 80px}
+.main>.tab-content:first-of-type{padding-top:24px}
 
 /* DATA SOURCE BAR */
 .source-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:14px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg)}
@@ -79,6 +90,16 @@ input[type="number"]{width:80px}
 .kpi-card:nth-child(4) .kpi-value{color:var(--teal)}
 .kpi-sub{font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.4}
 .kpi-sub strong{color:var(--text-secondary);font-weight:600}
+
+/* Accuracy KPI overrides */
+.kpi-grid-acc .kpi-card:nth-child(1)::before{background:var(--green)}
+.kpi-grid-acc .kpi-card:nth-child(2)::before{background:var(--blue)}
+.kpi-grid-acc .kpi-card:nth-child(3)::before{background:var(--purple)}
+.kpi-grid-acc .kpi-card:nth-child(4)::before{background:var(--red)}
+.kpi-grid-acc .kpi-card:nth-child(1) .kpi-value{color:var(--green)}
+.kpi-grid-acc .kpi-card:nth-child(2) .kpi-value{color:var(--blue)}
+.kpi-grid-acc .kpi-card:nth-child(3) .kpi-value{color:var(--purple)}
+.kpi-grid-acc .kpi-card:nth-child(4) .kpi-value{color:var(--red)}
 
 /* CSAT IMPACT */
 .csat-section{margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -136,7 +157,7 @@ input[type="number"]{width:80px}
 .ranking-item:nth-child(n+4) .ranking-bar{background:var(--text-muted)}
 
 /* TABLE */
-.table-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.table-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:28px}
 .table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
 .table-header h2{font-family:'Sora',sans-serif;font-size:15px;font-weight:600}
 .table-count{font-size:11px;color:var(--text-muted);background:var(--bg-surface);padding:4px 10px;border-radius:20px}
@@ -164,6 +185,25 @@ tbody td{padding:12px 16px;font-size:13px;color:var(--text-secondary);vertical-a
 .marca-dot[data-marca="Gocase"]::before{background:#3b82f6}
 .marca-dot[data-marca="GoBeauté"]::before{background:#a78bfa}
 
+/* ACCURACY SPECIFIC */
+.acc-gauge-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.acc-gauge-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:center;position:relative;overflow:hidden}
+.acc-gauge-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.acc-gauge-card:nth-child(1)::before{background:linear-gradient(90deg,var(--green),var(--teal))}
+.acc-gauge-card:nth-child(2)::before{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.gauge-wrap{position:relative;width:180px;height:100px;margin:0 auto 16px;overflow:hidden}
+.gauge-bg{width:180px;height:180px;border-radius:50%;border:16px solid var(--bg-surface);border-bottom-color:transparent;border-left-color:transparent;transform:rotate(225deg);position:absolute;top:0;left:0}
+.gauge-fill{width:180px;height:180px;border-radius:50%;border:16px solid transparent;position:absolute;top:0;left:0;transform:rotate(225deg);transition:all 1s ease}
+.gauge-value{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:'Sora',sans-serif;font-size:36px;font-weight:800;letter-spacing:-.03em}
+.gauge-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);font-weight:600}
+
+/* CORRECTION FLOW */
+.correction-flow{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg-surface);border-radius:var(--radius);margin-bottom:6px;font-size:12px}
+.correction-from{color:var(--red);font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.correction-arrow{color:var(--text-muted);flex-shrink:0}
+.correction-to{color:var(--green);font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.correction-count{margin-left:auto;color:var(--text-muted);font-family:'Sora',sans-serif;font-weight:700;flex-shrink:0}
+
 /* TOAST */
 .toast{position:fixed;bottom:24px;right:24px;padding:14px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;z-index:200;transform:translateY(100px);opacity:0;transition:all .3s ease;max-width:400px}
 .toast.show{transform:translateY(0);opacity:1}
@@ -171,17 +211,15 @@ tbody td{padding:12px 16px;font-size:13px;color:var(--text-secondary);vertical-a
 .toast-error{background:#7f1d1d;color:#fca5a5;border:1px solid #991b1b}
 .toast-info{background:#1e3a5f;color:#93c5fd;border:1px solid #1e40af}
 
-/* EMPTY STATE */
 .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted)}
-.empty-state svg{width:48px;height:48px;margin-bottom:16px;opacity:.3}
 .empty-state h3{font-family:'Sora',sans-serif;font-size:16px;margin-bottom:8px;color:var(--text-secondary)}
 .empty-state p{font-size:13px;max-width:400px;margin:0 auto;line-height:1.5}
 
 @keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.kpi-card,.chart-card,.table-section,.csat-card{animation:fade-up .5s ease both}
+.kpi-card,.chart-card,.table-section,.csat-card,.acc-gauge-card{animation:fade-up .5s ease both}
 .kpi-card:nth-child(1){animation-delay:.05s}.kpi-card:nth-child(2){animation-delay:.1s}.kpi-card:nth-child(3){animation-delay:.15s}.kpi-card:nth-child(4){animation-delay:.2s}
 
-@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid,.csat-section{grid-template-columns:1fr}.main{padding:16px}.header{padding:14px 16px}}
+@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid,.csat-section,.acc-gauge-grid{grid-template-columns:1fr}.main{padding:0 16px 80px}.header{padding:14px 16px}.tab-bar{padding:20px 16px 0}}
 @media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.filters-bar,.source-bar{flex-direction:column;align-items:stretch}.filter-sep{display:none}.filter-group{flex-wrap:wrap}}
 </style>
 </head>
@@ -197,143 +235,267 @@ tbody td{padding:12px 16px;font-size:13px;color:var(--text-secondary);vertical-a
   </div>
 </header>
 
+<!-- TABS -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('bads')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+    BADs Analytics
+  </button>
+  <button class="tab-btn" onclick="switchTab('accuracy')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    Acuracidade de Prompt
+  </button>
+</div>
+
 <main class="main">
 
-  <!-- DATA SOURCE -->
-  <div class="source-bar">
-    <span class="source-label">Fonte de Dados</span>
-    <select id="sourceType" style="width:auto">
-      <option value="sheets">Google Sheets (Online)</option>
-      <option value="file">Upload CSV</option>
-    </select>
-    <input type="file" id="fileUpload" accept=".csv,.tsv,.txt" style="display:none">
-    <button class="btn btn-primary" id="btnRefresh" onclick="loadData()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0115.36-6.36L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 01-15.36 6.36L3 16"/></svg>
-      Atualizar Dados
-    </button>
-    <div class="source-status">
-      <div class="dot" id="statusDot"></div>
-      <span id="statusText" style="font-size:12px;color:var(--text-muted)">Aguardando</span>
-    </div>
-  </div>
+  <!-- ══════════════════════════════════════════ -->
+  <!-- TAB 1: BADs Analytics                      -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="tab-content active" id="tab-bads" style="padding-top:24px">
 
-  <!-- FILTERS -->
-  <div class="filters-bar">
-    <div class="filter-group">
-      <label class="filter-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Período
-      </label>
-      <input type="date" id="filterDateFrom" value="2026-01-01">
-      <span style="color:var(--text-muted);font-size:12px">até</span>
-      <input type="date" id="filterDateTo" value="2026-02-09">
-    </div>
-    <div class="filter-sep"></div>
-    <div class="filter-group">
-      <label class="filter-label">Unidade</label>
-      <select id="filterUnidade">
-        <option value="">Todas</option>
-        <option value="Gocase">Gocase</option>
-        <option value="GoBeauté">GoBeauté</option>
+    <!-- DATA SOURCE -->
+    <div class="source-bar">
+      <span class="source-label">Fonte de Dados</span>
+      <select id="sourceType" style="width:auto">
+        <option value="sheets">Google Sheets (Online)</option>
+        <option value="file">Upload CSV</option>
       </select>
+      <input type="file" id="fileUpload" accept=".csv,.tsv,.txt" style="display:none">
+      <button class="btn btn-primary" id="btnRefresh" onclick="loadData()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0115.36-6.36L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 01-15.36 6.36L3 16"/></svg>
+        Atualizar Dados
+      </button>
+      <div class="source-status">
+        <div class="dot" id="statusDot"></div>
+        <span id="statusText" style="font-size:12px;color:var(--text-muted)">Aguardando</span>
+      </div>
     </div>
-    <div class="filter-sep"></div>
-    <div class="filter-group">
-      <label class="filter-label">Marca</label>
-      <select id="filterMarca"><option value="">Todas</option></select>
-    </div>
-    <div class="filter-sep"></div>
-    <div class="filter-group">
-      <label class="filter-label">Motivo Raiz</label>
-      <select id="filterMotivo"><option value="">Todos</option></select>
-    </div>
-    <div class="filter-sep"></div>
-    <div class="filter-group">
-      <label class="filter-label">Motivo Bot</label>
-      <select id="filterMotivoBot"><option value="">Todos</option></select>
-    </div>
-    <button class="btn btn-ghost" onclick="resetFilters()" style="margin-left:auto">Limpar Filtros</button>
-  </div>
 
-  <!-- KPIs -->
-  <div class="kpi-grid">
-    <div class="kpi-card"><div class="kpi-label">Total de BADs</div><div class="kpi-value" id="kpiTotal">—</div><div class="kpi-sub" id="kpiTotalSub"></div></div>
-    <div class="kpi-card"><div class="kpi-label">Marca com mais BADs</div><div class="kpi-value" id="kpiMarca">—</div><div class="kpi-sub" id="kpiMarcaSub"></div></div>
-    <div class="kpi-card"><div class="kpi-label">Motivo Raiz #1</div><div class="kpi-value" id="kpiMotivo" style="font-size:22px">—</div><div class="kpi-sub" id="kpiMotivoSub"></div></div>
-    <div class="kpi-card"><div class="kpi-label">Agente com mais BADs</div><div class="kpi-value" id="kpiAgente" style="font-size:20px">—</div><div class="kpi-sub" id="kpiAgenteSub"></div></div>
-  </div>
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label class="filter-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Periodo
+        </label>
+        <input type="date" id="filterDateFrom" value="2026-01-01">
+        <span style="color:var(--text-muted);font-size:12px">ate</span>
+        <input type="date" id="filterDateTo" value="2026-02-09">
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <label class="filter-label">Unidade</label>
+        <select id="filterUnidade">
+          <option value="">Todas</option>
+          <option value="Gocase">Gocase</option>
+          <option value="GoBeaute">GoBeaute</option>
+        </select>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <label class="filter-label">Marca</label>
+        <select id="filterMarca"><option value="">Todas</option></select>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <label class="filter-label">Motivo Raiz</label>
+        <select id="filterMotivo"><option value="">Todos</option></select>
+      </div>
+      <div class="filter-sep"></div>
+      <div class="filter-group">
+        <label class="filter-label">Motivo Bot</label>
+        <select id="filterMotivoBot"><option value="">Todos</option></select>
+      </div>
+      <button class="btn btn-ghost" onclick="resetFilters()" style="margin-left:auto">Limpar Filtros</button>
+    </div>
 
-  <!-- CSAT IMPACT -->
-  <div class="csat-section">
-    <div class="csat-card full">
-      <div class="csat-header">
-        <h2>Impacto no CSAT (p.p.)</h2>
-        <div class="csat-input-group">
-          <label>CSAT Atual:</label>
-          <input type="number" id="csatInput" value="80" min="0" max="100" step="0.1">
-          <span class="pct">%</span>
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total de BADs</div><div class="kpi-value" id="kpiTotal">—</div><div class="kpi-sub" id="kpiTotalSub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">Marca com mais BADs</div><div class="kpi-value" id="kpiMarca">—</div><div class="kpi-sub" id="kpiMarcaSub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">Motivo Raiz #1</div><div class="kpi-value" id="kpiMotivo" style="font-size:22px">—</div><div class="kpi-sub" id="kpiMotivoSub"></div></div>
+      <div class="kpi-card"><div class="kpi-label">Agente com mais BADs</div><div class="kpi-value" id="kpiAgente" style="font-size:20px">—</div><div class="kpi-sub" id="kpiAgenteSub"></div></div>
+    </div>
+
+    <!-- CSAT IMPACT -->
+    <div class="csat-section">
+      <div class="csat-card full">
+        <div class="csat-header">
+          <h2>Impacto no CSAT (p.p.)</h2>
+          <div class="csat-input-group">
+            <label>CSAT Atual:</label>
+            <input type="number" id="csatInput" value="80" min="0" max="100" step="0.1">
+            <span class="pct">%</span>
+          </div>
+        </div>
+        <div class="csat-summary" id="csatSummary"></div>
+      </div>
+      <div class="csat-card">
+        <h2 style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;margin-bottom:14px">Impacto por Motivo Raiz</h2>
+        <div style="max-height:400px;overflow-y:auto">
+          <table class="impact-table" id="impactRaizTable"><thead><tr><th>Motivo Raiz</th><th>Qtd</th><th>% dos BADs</th><th>Impacto</th><th style="width:100px">p.p.</th></tr></thead><tbody></tbody></table>
         </div>
       </div>
-      <div class="csat-summary" id="csatSummary"></div>
-    </div>
-    <div class="csat-card">
-      <h2 style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;margin-bottom:14px">Impacto por Motivo Raiz</h2>
-      <div style="max-height:400px;overflow-y:auto">
-        <table class="impact-table" id="impactRaizTable"><thead><tr><th>Motivo Raiz</th><th>Qtd</th><th>% dos BADs</th><th>Impacto</th><th style="width:100px">p.p.</th></tr></thead><tbody></tbody></table>
+      <div class="csat-card">
+        <h2 style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;margin-bottom:14px">Impacto por Motivo do Bot</h2>
+        <div style="max-height:400px;overflow-y:auto">
+          <table class="impact-table" id="impactBotTable"><thead><tr><th>Motivo Bot</th><th>Qtd</th><th>% dos BADs</th><th>Impacto</th><th style="width:100px">p.p.</th></tr></thead><tbody></tbody></table>
+        </div>
       </div>
     </div>
-    <div class="csat-card">
-      <h2 style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;margin-bottom:14px">Impacto por Motivo do Bot</h2>
-      <div style="max-height:400px;overflow-y:auto">
-        <table class="impact-table" id="impactBotTable"><thead><tr><th>Motivo Bot</th><th>Qtd</th><th>% dos BADs</th><th>Impacto</th><th style="width:100px">p.p.</th></tr></thead><tbody></tbody></table>
+
+    <!-- CHARTS -->
+    <div class="charts-grid">
+      <div class="chart-card tall">
+        <div class="chart-title">BADs por Motivo Raiz</div>
+        <div class="chart-subtitle">Distribuicao das causas raiz de insatisfacao</div>
+        <div class="chart-wrap"><canvas id="chartMotivoRaiz"></canvas></div>
+      </div>
+      <div class="chart-card tall">
+        <div class="chart-title">BADs por Motivo do Bot</div>
+        <div class="chart-subtitle">Classificacao tecnica das falhas do bot</div>
+        <div class="chart-wrap"><canvas id="chartMotivoBot"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Ranking de Agentes Dinamicos</div>
+        <div class="chart-subtitle">Agentes que mais recebem avaliacoes negativas</div>
+        <div id="rankingContainer" class="ranking-list"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Tendencia de BADs</div>
+        <div class="chart-subtitle">Volume diario de avaliacoes negativas</div>
+        <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-title">BADs por Unidade ao Longo do Tempo</div>
+        <div class="chart-subtitle">Comparativo semanal Gocase vs GoBeaute</div>
+        <div class="chart-wrap"><canvas id="chartMarcaTrend"></canvas></div>
       </div>
     </div>
-  </div>
 
-  <!-- CHARTS -->
-  <div class="charts-grid">
-    <div class="chart-card tall">
-      <div class="chart-title">BADs por Motivo Raiz</div>
-      <div class="chart-subtitle">Distribuição das causas raiz de insatisfação</div>
-      <div class="chart-wrap"><canvas id="chartMotivoRaiz"></canvas></div>
+    <!-- TABLE -->
+    <div class="table-section">
+      <div class="table-header">
+        <h2>Registros Recentes</h2>
+        <span class="table-count" id="tableCount">0 registros</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th>Data</th><th>Session ID</th><th>Unidade</th><th>Marca</th><th>Motivo Raiz</th><th>Motivo Bot</th><th>Agente</th><th>Comentario</th><th>Link</th>
+          </tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="chart-card tall">
-      <div class="chart-title">BADs por Motivo do Bot</div>
-      <div class="chart-subtitle">Classificação técnica das falhas do bot</div>
-      <div class="chart-wrap"><canvas id="chartMotivoBot"></canvas></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">Ranking de Agentes Dinâmicos</div>
-      <div class="chart-subtitle">Agentes que mais recebem avaliações negativas</div>
-      <div id="rankingContainer" class="ranking-list"></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">Tendência de BADs</div>
-      <div class="chart-subtitle">Volume diário de avaliações negativas</div>
-      <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
-    </div>
-    <div class="chart-card full-width">
-      <div class="chart-title">BADs por Unidade ao Longo do Tempo</div>
-      <div class="chart-subtitle">Comparativo semanal Gocase vs GoBeauté</div>
-      <div class="chart-wrap"><canvas id="chartMarcaTrend"></canvas></div>
-    </div>
-  </div>
 
-  <!-- TABLE -->
-  <div class="table-section">
-    <div class="table-header">
-      <h2>Registros Recentes</h2>
-      <span class="table-count" id="tableCount">0 registros</span>
+  </div><!-- /tab-bads -->
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- TAB 2: Acuracidade de Prompt               -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="tab-content" id="tab-accuracy" style="padding-top:24px">
+
+    <!-- KPIs Acuracidade -->
+    <div class="kpi-grid kpi-grid-acc">
+      <div class="kpi-card">
+        <div class="kpi-label">Acuracia Geral</div>
+        <div class="kpi-value" id="accKpiGeral">—</div>
+        <div class="kpi-sub" id="accKpiGeralSub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Acuracia Motivo Raiz</div>
+        <div class="kpi-value" id="accKpiRaiz">—</div>
+        <div class="kpi-sub" id="accKpiRaizSub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Acuracia Motivo Bot</div>
+        <div class="kpi-value" id="accKpiBot">—</div>
+        <div class="kpi-sub" id="accKpiBotSub"></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total de Correcoes</div>
+        <div class="kpi-value" id="accKpiCorrecoes">—</div>
+        <div class="kpi-sub" id="accKpiCorrecoesSub"></div>
+      </div>
     </div>
-    <div class="table-scroll">
-      <table>
-        <thead><tr>
-          <th>Data</th><th>Session ID</th><th>Unidade</th><th>Marca</th><th>Motivo Raiz</th><th>Motivo Bot</th><th>Agente</th><th>Comentário</th><th>Link</th>
-        </tr></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+
+    <!-- Gauges -->
+    <div class="acc-gauge-grid">
+      <div class="acc-gauge-card">
+        <div class="gauge-wrap">
+          <div class="gauge-bg"></div>
+          <div class="gauge-fill" id="gaugeRaiz"></div>
+          <div class="gauge-value" id="gaugeRaizValue" style="color:var(--green)">—</div>
+        </div>
+        <div class="gauge-label">Motivo Raiz</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px" id="gaugeRaizDetail"></div>
+      </div>
+      <div class="acc-gauge-card">
+        <div class="gauge-wrap">
+          <div class="gauge-bg"></div>
+          <div class="gauge-fill" id="gaugeBot"></div>
+          <div class="gauge-value" id="gaugeBotValue" style="color:var(--blue)">—</div>
+        </div>
+        <div class="gauge-label">Motivo do Bot</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px" id="gaugeBotDetail"></div>
+      </div>
     </div>
-  </div>
+
+    <!-- Charts Acuracidade -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Acuracia por Semana</div>
+        <div class="chart-subtitle">Evolucao semanal da acuracia do prompt</div>
+        <div class="chart-wrap"><canvas id="chartAccTrend"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Distribuicao de Acertos vs Erros</div>
+        <div class="chart-subtitle">Proporcao de classificacoes corretas</div>
+        <div class="chart-wrap"><canvas id="chartAccDonut"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Top Correcoes — Motivo Raiz</div>
+        <div class="chart-subtitle">Classificacoes erradas mais frequentes</div>
+        <div id="correctionRaizList" style="max-height:300px;overflow-y:auto"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Top Correcoes — Motivo Bot</div>
+        <div class="chart-subtitle">Classificacoes erradas mais frequentes</div>
+        <div id="correctionBotList" style="max-height:300px;overflow-y:auto"></div>
+      </div>
+      <div class="chart-card full-width">
+        <div class="chart-title">Erros por Motivo Raiz Original</div>
+        <div class="chart-subtitle">Quais classificacoes o prompt mais erra</div>
+        <div class="chart-wrap"><canvas id="chartAccByMotivo"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Tabela de Correcoes -->
+    <div class="table-section">
+      <div class="table-header">
+        <h2>Detalhes das Correcoes</h2>
+        <span class="table-count" id="accTableCount">0 correcoes</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th>Data</th>
+            <th>Session ID</th>
+            <th>Raiz Original</th>
+            <th>Raiz Correta?</th>
+            <th>Correcao Raiz</th>
+            <th>Bot Original</th>
+            <th>Bot Correto?</th>
+            <th>Correcao Bot</th>
+          </tr></thead>
+          <tbody id="accTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-accuracy -->
 
 </main>
 
@@ -349,6 +511,15 @@ let RAW_DATA = [];
 let filteredData = [];
 const chartInstances = {};
 const CHART_COLORS = ['#ef4444','#f59e0b','#a78bfa','#3b82f6','#14b8a6','#f472b6','#6366f1','#84cc16','#06b6d4','#e879f9','#fb923c','#22d3ee'];
+
+// ─── TAB SWITCHING ───
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (tab === 'accuracy' && filteredData.length > 0) renderAccuracy();
+}
 
 // ─── HELPERS ───
 function showToast(msg, type='info') {
@@ -369,16 +540,14 @@ function getUnidade(marca) {
   if (!marca) return 'Desconhecida';
   const m = marca.trim().toLowerCase();
   if (m === 'gocase') return 'Gocase';
-  return 'GoBeauté';
+  return 'GoBeaute';
 }
 
 function parseDate(str) {
   if (!str) return null;
   str = str.trim();
-  // DD/MM/YYYY
   const parts = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (parts) return new Date(+parts[3], +parts[2] - 1, +parts[1]);
-  // YYYY-MM-DD
   const iso = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return new Date(+iso[1], +iso[2] - 1, +iso[3]);
   return new Date(str);
@@ -431,7 +600,7 @@ function parseCSV(text) {
 function loadFromSheets() {
   return new Promise((resolve, reject) => {
     const callbackName = 'sheetCallback_' + Date.now();
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=responseHandler:${callbackName}`;
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&headers=1&tqx=responseHandler:${callbackName}`;
 
     const timeout = setTimeout(() => {
       delete window[callbackName];
@@ -476,12 +645,15 @@ function loadFromSheets() {
 }
 
 // ─── NORMALIZE ROW ───
+function stripAccents(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+}
+
 function normalizeRow(obj) {
-  // Map column names flexibly
   const get = (...keys) => {
     for (const k of keys) {
       for (const ok of Object.keys(obj)) {
-        if (ok.toLowerCase().trim() === k.toLowerCase().trim()) return obj[ok];
+        if (stripAccents(ok.toLowerCase().trim()) === stripAccents(k.toLowerCase().trim())) return obj[ok];
       }
     }
     return '';
@@ -493,9 +665,15 @@ function normalizeRow(obj) {
   const link = get('LINK', 'Link', 'link') || '';
   const sessionId = get('Session ID', 'SessionID', 'session_id') || '';
   const semanaStr = get('Semana', 'semana') || '';
-  const mesStr = get('Mês', 'Mes', 'mes', 'mês') || '';
+  const mesStr = get('Mês', 'Mes', 'mes') || '';
   const semana = parseInt(semanaStr) || (dataObj ? Math.ceil(dataObj.getDate() / 7) + (dataObj.getMonth() * 4) : 0);
   const mes = parseInt(mesStr) || (dataObj ? dataObj.getMonth() + 1 : 0);
+
+  // Accuracy columns
+  const classRaizCorreta = get('Classificação raiz está  correta?', 'Classificação raiz está correta?', 'Classificacao raiz esta correta?') || '';
+  const classBotCorreta = get('Classificação do bot está correta?', 'Classificacao do bot esta correta?') || '';
+  const correcaoRaiz = get('Correção motivo raiz', 'Correcao motivo raiz') || '';
+  const correcaoBot = get('Correção motivo bot', 'Correcao motivo bot') || '';
 
   return {
     rating: get('Rating', 'rating') || '1',
@@ -513,7 +691,12 @@ function normalizeRow(obj) {
     marca,
     unidade: getUnidade(marca),
     semana,
-    mes
+    mes,
+    // Accuracy fields
+    class_raiz_correta: classRaizCorreta.trim(),
+    class_bot_correta: classBotCorreta.trim(),
+    correcao_raiz: correcaoRaiz.trim(),
+    correcao_bot: correcaoBot.trim()
   };
 }
 
@@ -528,17 +711,16 @@ async function loadData() {
     if (sourceType === 'file') {
       const fileInput = document.getElementById('fileUpload');
       fileInput.click();
-      return; // handled by file input event
+      return;
     }
 
-    // Google Sheets
     const rows = await loadFromSheets();
     processLoadedData(rows);
     showToast(`${RAW_DATA.length} registros carregados da planilha`, 'success');
     setStatus('green', `${RAW_DATA.length} registros`);
   } catch (e) {
     console.error(e);
-    showToast('Erro: ' + e.message + '. Verifique se a planilha está compartilhada como "Qualquer pessoa com o link".', 'error');
+    showToast('Erro: ' + e.message, 'error');
     setStatus('red', 'Erro ao carregar');
   } finally {
     btn.classList.remove('loading');
@@ -599,7 +781,6 @@ function populateFilters() {
   const selMotivo = document.getElementById('filterMotivo');
   const selBot = document.getElementById('filterMotivoBot');
 
-  // Preserve current values
   const curMarca = selMarca.value;
   const curMotivo = selMotivo.value;
   const curBot = selBot.value;
@@ -679,12 +860,11 @@ function renderKPIs() {
     return;
   }
 
-  // calc days range
   const dates = filteredData.map(d => d.data_obj).filter(d => !isNaN(d));
   const minDate = new Date(Math.min(...dates));
   const maxDate = new Date(Math.max(...dates));
   const days = Math.max(1, Math.ceil((maxDate - minDate) / 86400000) + 1);
-  document.getElementById('kpiTotalSub').innerHTML = `<strong>${(total / days).toFixed(1)}</strong> BADs/dia em média`;
+  document.getElementById('kpiTotalSub').innerHTML = `<strong>${(total / days).toFixed(1)}</strong> BADs/dia em media`;
 
   const marcaCounts = countBy(filteredData, 'marca');
   if (marcaCounts[0]) {
@@ -711,7 +891,6 @@ function renderCSATImpact() {
   const badsImpact = 100 - csat;
   const total = filteredData.length;
 
-  // Summary
   document.getElementById('csatSummary').innerHTML = `
     <div class="csat-stat"><div class="csat-stat-value" style="color:var(--teal)">${csat.toFixed(1)}%</div><div class="csat-stat-label">CSAT Atual</div></div>
     <div class="csat-stat"><div class="csat-stat-value" style="color:var(--red)">${badsImpact.toFixed(1)}%</div><div class="csat-stat-label">BADs (= 100 - CSAT)</div></div>
@@ -796,8 +975,8 @@ function renderTrend() {
   const byDate = {};
   filteredData.forEach(d => { byDate[d.data] = (byDate[d.data] || 0) + 1; });
   const sorted = Object.entries(byDate).sort((a, b) => {
-    const [da, ma] = a[0].split('/'); const [db, mb] = b[0].split('/');
-    return new Date(2026, ma - 1, da) - new Date(2026, mb - 1, db);
+    const pa = a[0].split('/'), pb = b[0].split('/');
+    return new Date(+pa[2], +pa[1]-1, +pa[0]) - new Date(+pb[2], +pb[1]-1, +pb[0]);
   });
   makeOrUpdate('chartTrend', {
     type: 'line',
@@ -817,9 +996,9 @@ function renderMarcaTrend() {
   const weeks = new Set();
   filteredData.forEach(d => weeks.add(d.semana));
   const sortedWeeks = [...weeks].sort((a, b) => a - b);
-  const unidadeColors = { 'Gocase': '#3b82f6', 'GoBeauté': '#a78bfa' };
+  const unidadeColors = { 'Gocase': '#3b82f6', 'GoBeaute': '#a78bfa' };
 
-  const datasets = ['Gocase', 'GoBeauté'].filter(u => filteredData.some(d => d.unidade === u)).map(unidade => {
+  const datasets = ['Gocase', 'GoBeaute'].filter(u => filteredData.some(d => d.unidade === u)).map(unidade => {
     const bySemana = {};
     filteredData.filter(d => d.unidade === unidade).forEach(d => { bySemana[d.semana] = (bySemana[d.semana] || 0) + 1; });
     return {
@@ -849,15 +1028,15 @@ function renderMarcaTrend() {
 
 // ─── TABLE ───
 const TAG_CLASSES = {
-  'Entrega atrasada':'tag-red','Consta entregue mas não recebeu':'tag-red',
+  'Entrega atrasada':'tag-red','Consta entregue mas nao recebeu':'tag-red',
   'Troca de produto':'tag-amber','Reembolso':'tag-amber','Cancelar pedido':'tag-amber',
-  'Defeito no produto':'tag-pink','Insatisfação com produto':'tag-pink',
-  'Consulta sobre pedido':'tag-blue','Dúvidas pré-compra':'tag-blue',
-  'Fluxo limitado/engessado':'tag-red','Falha de resolução automática':'tag-red',
-  'Promessas não cumpridas':'tag-pink','Problema de integração':'tag-purple',
-  'Instabilidade - Respostas':'tag-purple','Erro em informações':'tag-amber',
-  'Sem relação com o bot':'tag-teal','Sem relação - Ticket de Entrega':'tag-teal',
-  'Sem relação - Ticket Troca':'tag-teal','Sem relação - Ticket em andamento':'tag-teal',
+  'Defeito no produto':'tag-pink','Insatisfacao com produto':'tag-pink',
+  'Consulta sobre pedido':'tag-blue','Duvidas pre-compra':'tag-blue',
+  'Fluxo limitado/engessado':'tag-red','Falha de resolucao automatica':'tag-red',
+  'Promessas nao cumpridas':'tag-pink','Problema de integracao':'tag-purple',
+  'Instabilidade - Respostas':'tag-purple','Erro em informacoes':'tag-amber',
+  'Sem relacao com o bot':'tag-teal','Sem relacao - Ticket de Entrega':'tag-teal',
+  'Sem relacao - Ticket Troca':'tag-teal','Sem relacao - Ticket em andamento':'tag-teal',
 };
 
 function escapeHtml(s) {
@@ -871,7 +1050,7 @@ function renderTable() {
   document.getElementById('tableCount').textContent = `${filteredData.length} registros`;
 
   if (recent.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted)">Nenhum registro encontrado. Clique em "Atualizar Dados" para carregar da planilha.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted)">Nenhum registro encontrado. Clique em "Atualizar Dados" para carregar.</td></tr>';
     return;
   }
 
@@ -890,6 +1069,322 @@ function renderTable() {
   `).join('');
 }
 
+// ═══════════════════════════════════════════
+// ACCURACY TAB RENDERING
+// ═══════════════════════════════════════════
+
+function isYes(val) {
+  if (!val) return false;
+  const v = val.trim().toLowerCase();
+  return v === 'sim' || v === 'yes' || v === 's' || v === 'correta' || v === 'correto' || v === 'true' || v === '1';
+}
+
+function isNo(val) {
+  if (!val) return false;
+  const v = val.trim().toLowerCase();
+  return v === 'nao' || v === 'no' || v === 'n' || v === 'incorreta' || v === 'incorreto' || v === 'false' || v === '0' || v === 'não';
+}
+
+function isAnswered(val) {
+  return isYes(val) || isNo(val);
+}
+
+function renderAccuracy() {
+  renderAccKPIs();
+  renderAccGauges();
+  renderAccTrend();
+  renderAccDonut();
+  renderCorrectionLists();
+  renderAccByMotivo();
+  renderAccTable();
+}
+
+function renderAccKPIs() {
+  // Rows that have been reviewed for raiz
+  const reviewedRaiz = filteredData.filter(d => isAnswered(d.class_raiz_correta));
+  const correctRaiz = reviewedRaiz.filter(d => isYes(d.class_raiz_correta));
+  const accRaiz = reviewedRaiz.length > 0 ? (correctRaiz.length / reviewedRaiz.length * 100) : 0;
+
+  // Rows that have been reviewed for bot
+  const reviewedBot = filteredData.filter(d => isAnswered(d.class_bot_correta));
+  const correctBot = reviewedBot.filter(d => isYes(d.class_bot_correta));
+  const accBot = reviewedBot.length > 0 ? (correctBot.length / reviewedBot.length * 100) : 0;
+
+  // General accuracy (average of both for rows that have both reviewed)
+  const reviewedBoth = filteredData.filter(d => isAnswered(d.class_raiz_correta) && isAnswered(d.class_bot_correta));
+  const correctBoth = reviewedBoth.filter(d => isYes(d.class_raiz_correta) && isYes(d.class_bot_correta));
+  const accGeral = reviewedBoth.length > 0 ? (correctBoth.length / reviewedBoth.length * 100) : 0;
+
+  // Total corrections
+  const totalCorrecoes = filteredData.filter(d => d.correcao_raiz || d.correcao_bot).length;
+  const corrRaiz = filteredData.filter(d => d.correcao_raiz).length;
+  const corrBot = filteredData.filter(d => d.correcao_bot).length;
+
+  const totalReviewed = Math.max(reviewedRaiz.length, reviewedBot.length);
+  const totalRows = filteredData.length;
+  const pctReviewed = totalRows > 0 ? (totalReviewed / totalRows * 100).toFixed(0) : 0;
+
+  document.getElementById('accKpiGeral').textContent = reviewedBoth.length > 0 ? accGeral.toFixed(1) + '%' : '—';
+  document.getElementById('accKpiGeralSub').innerHTML = reviewedBoth.length > 0
+    ? `<strong>${correctBoth.length}</strong> de ${reviewedBoth.length} ambas corretas`
+    : 'Sem registros revisados';
+
+  document.getElementById('accKpiRaiz').textContent = reviewedRaiz.length > 0 ? accRaiz.toFixed(1) + '%' : '—';
+  document.getElementById('accKpiRaizSub').innerHTML = reviewedRaiz.length > 0
+    ? `<strong>${correctRaiz.length}</strong> corretas de ${reviewedRaiz.length} revisadas`
+    : 'Sem registros revisados';
+
+  document.getElementById('accKpiBot').textContent = reviewedBot.length > 0 ? accBot.toFixed(1) + '%' : '—';
+  document.getElementById('accKpiBotSub').innerHTML = reviewedBot.length > 0
+    ? `<strong>${correctBot.length}</strong> corretas de ${reviewedBot.length} revisadas`
+    : 'Sem registros revisados';
+
+  document.getElementById('accKpiCorrecoes').textContent = totalCorrecoes;
+  document.getElementById('accKpiCorrecoesSub').innerHTML = `<strong>${corrRaiz}</strong> raiz, <strong>${corrBot}</strong> bot | ${pctReviewed}% revisado`;
+}
+
+function renderAccGauges() {
+  const reviewedRaiz = filteredData.filter(d => isAnswered(d.class_raiz_correta));
+  const correctRaiz = reviewedRaiz.filter(d => isYes(d.class_raiz_correta));
+  const accRaiz = reviewedRaiz.length > 0 ? (correctRaiz.length / reviewedRaiz.length * 100) : 0;
+
+  const reviewedBot = filteredData.filter(d => isAnswered(d.class_bot_correta));
+  const correctBot = reviewedBot.filter(d => isYes(d.class_bot_correta));
+  const accBot = reviewedBot.length > 0 ? (correctBot.length / reviewedBot.length * 100) : 0;
+
+  // Gauge rendering via CSS border trick
+  setGauge('gaugeRaiz', 'gaugeRaizValue', accRaiz, 'var(--green)', 'var(--teal)');
+  setGauge('gaugeBot', 'gaugeBotValue', accBot, 'var(--blue)', 'var(--purple)');
+
+  document.getElementById('gaugeRaizDetail').textContent = reviewedRaiz.length > 0
+    ? `${correctRaiz.length} corretas / ${reviewedRaiz.length - correctRaiz.length} incorretas`
+    : 'Sem dados revisados';
+  document.getElementById('gaugeBotDetail').textContent = reviewedBot.length > 0
+    ? `${correctBot.length} corretas / ${reviewedBot.length - correctBot.length} incorretas`
+    : 'Sem dados revisados';
+}
+
+function setGauge(fillId, valueId, pct, color1, color2) {
+  const fill = document.getElementById(fillId);
+  const val = document.getElementById(valueId);
+  // The gauge uses 270deg arc (from 225deg). Map pct to rotation.
+  const deg = (pct / 100) * 270;
+  if (pct <= 50) {
+    fill.style.borderBottomColor = color1;
+    fill.style.borderLeftColor = deg > 90 ? color1 : 'transparent';
+    fill.style.borderTopColor = 'transparent';
+    fill.style.borderRightColor = 'transparent';
+  } else {
+    fill.style.borderBottomColor = color1;
+    fill.style.borderLeftColor = color1;
+    fill.style.borderTopColor = deg > 180 ? color2 : 'transparent';
+    fill.style.borderRightColor = deg > 270 ? color2 : 'transparent';
+  }
+  fill.style.transform = `rotate(${225 + deg}deg)`;
+  val.textContent = pct > 0 ? pct.toFixed(1) + '%' : '—';
+}
+
+function renderAccTrend() {
+  const bySemana = {};
+  filteredData.forEach(d => {
+    if (!isAnswered(d.class_raiz_correta) && !isAnswered(d.class_bot_correta)) return;
+    const s = d.semana;
+    if (!bySemana[s]) bySemana[s] = { raizOk: 0, raizTotal: 0, botOk: 0, botTotal: 0 };
+    if (isAnswered(d.class_raiz_correta)) {
+      bySemana[s].raizTotal++;
+      if (isYes(d.class_raiz_correta)) bySemana[s].raizOk++;
+    }
+    if (isAnswered(d.class_bot_correta)) {
+      bySemana[s].botTotal++;
+      if (isYes(d.class_bot_correta)) bySemana[s].botOk++;
+    }
+  });
+
+  const weeks = Object.keys(bySemana).map(Number).sort((a, b) => a - b);
+
+  makeOrUpdate('chartAccTrend', {
+    type: 'line',
+    data: {
+      labels: weeks.map(w => `Sem ${w}`),
+      datasets: [
+        {
+          label: 'Motivo Raiz',
+          data: weeks.map(w => bySemana[w].raizTotal > 0 ? (bySemana[w].raizOk / bySemana[w].raizTotal * 100).toFixed(1) : null),
+          borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,.1)',
+          fill: false, tension: .3, pointRadius: 5, pointBackgroundColor: '#22c55e',
+          pointBorderColor: '#0a0b0f', pointBorderWidth: 2, borderWidth: 2
+        },
+        {
+          label: 'Motivo Bot',
+          data: weeks.map(w => bySemana[w].botTotal > 0 ? (bySemana[w].botOk / bySemana[w].botTotal * 100).toFixed(1) : null),
+          borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,.1)',
+          fill: false, tension: .3, pointRadius: 5, pointBackgroundColor: '#3b82f6',
+          pointBorderColor: '#0a0b0f', pointBorderWidth: 2, borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { color: '#8b8da0', font: { size: 11, family: 'DM Sans' }, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
+        tooltip: { ...tooltipStyle, callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+      },
+      scales: {
+        x: { grid: { color: '#1e2030' }, ticks: { color: '#55576a', font: { size: 11 } } },
+        y: { grid: { color: '#1e2030' }, ticks: { color: '#55576a', font: { size: 11 }, callback: v => v + '%' }, min: 0, max: 100 }
+      }
+    }
+  });
+}
+
+function renderAccDonut() {
+  const reviewedRaiz = filteredData.filter(d => isAnswered(d.class_raiz_correta));
+  const raizOk = reviewedRaiz.filter(d => isYes(d.class_raiz_correta)).length;
+  const raizErr = reviewedRaiz.length - raizOk;
+
+  const reviewedBot = filteredData.filter(d => isAnswered(d.class_bot_correta));
+  const botOk = reviewedBot.filter(d => isYes(d.class_bot_correta)).length;
+  const botErr = reviewedBot.length - botOk;
+
+  makeOrUpdate('chartAccDonut', {
+    type: 'doughnut',
+    data: {
+      labels: ['Raiz Correta', 'Raiz Incorreta', 'Bot Correto', 'Bot Incorreto'],
+      datasets: [{
+        data: [raizOk, raizErr, botOk, botErr],
+        backgroundColor: ['#22c55e', '#ef4444', '#3b82f6', '#f59e0b'],
+        borderColor: '#12131a',
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '60%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#8b8da0', font: { size: 11, family: 'DM Sans' }, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
+        tooltip: tooltipStyle
+      }
+    }
+  });
+}
+
+function renderCorrectionLists() {
+  // Motivo Raiz corrections: original → corrected
+  const raizCorrections = {};
+  filteredData.filter(d => d.correcao_raiz && isNo(d.class_raiz_correta)).forEach(d => {
+    const key = d.motivo_raiz + ' → ' + d.correcao_raiz;
+    if (!raizCorrections[key]) raizCorrections[key] = { from: d.motivo_raiz, to: d.correcao_raiz, count: 0 };
+    raizCorrections[key].count++;
+  });
+  const raizSorted = Object.values(raizCorrections).sort((a, b) => b.count - a.count);
+
+  const raizContainer = document.getElementById('correctionRaizList');
+  if (raizSorted.length === 0) {
+    raizContainer.innerHTML = '<div class="empty-state" style="padding:30px"><h3>Sem correcoes</h3><p>Nenhuma correcao de motivo raiz registrada nos dados filtrados.</p></div>';
+  } else {
+    raizContainer.innerHTML = raizSorted.map(c => `
+      <div class="correction-flow">
+        <span class="correction-from" title="${escapeHtml(c.from)}">${escapeHtml(c.from)}</span>
+        <span class="correction-arrow">→</span>
+        <span class="correction-to" title="${escapeHtml(c.to)}">${escapeHtml(c.to)}</span>
+        <span class="correction-count">${c.count}x</span>
+      </div>
+    `).join('');
+  }
+
+  // Motivo Bot corrections
+  const botCorrections = {};
+  filteredData.filter(d => d.correcao_bot && isNo(d.class_bot_correta)).forEach(d => {
+    const key = d.motivo_bot + ' → ' + d.correcao_bot;
+    if (!botCorrections[key]) botCorrections[key] = { from: d.motivo_bot, to: d.correcao_bot, count: 0 };
+    botCorrections[key].count++;
+  });
+  const botSorted = Object.values(botCorrections).sort((a, b) => b.count - a.count);
+
+  const botContainer = document.getElementById('correctionBotList');
+  if (botSorted.length === 0) {
+    botContainer.innerHTML = '<div class="empty-state" style="padding:30px"><h3>Sem correcoes</h3><p>Nenhuma correcao de motivo bot registrada nos dados filtrados.</p></div>';
+  } else {
+    botContainer.innerHTML = botSorted.map(c => `
+      <div class="correction-flow">
+        <span class="correction-from" title="${escapeHtml(c.from)}">${escapeHtml(c.from)}</span>
+        <span class="correction-arrow">→</span>
+        <span class="correction-to" title="${escapeHtml(c.to)}">${escapeHtml(c.to)}</span>
+        <span class="correction-count">${c.count}x</span>
+      </div>
+    `).join('');
+  }
+}
+
+function renderAccByMotivo() {
+  // For each motivo_raiz, calculate error rate
+  const byMotivo = {};
+  filteredData.filter(d => isAnswered(d.class_raiz_correta)).forEach(d => {
+    const m = d.motivo_raiz;
+    if (!byMotivo[m]) byMotivo[m] = { ok: 0, err: 0 };
+    if (isYes(d.class_raiz_correta)) byMotivo[m].ok++;
+    else byMotivo[m].err++;
+  });
+
+  const sorted = Object.entries(byMotivo)
+    .map(([name, v]) => ({ name, ok: v.ok, err: v.err, total: v.ok + v.err, rate: v.err / (v.ok + v.err) * 100 }))
+    .sort((a, b) => b.err - a.err);
+
+  makeOrUpdate('chartAccByMotivo', {
+    type: 'bar',
+    data: {
+      labels: sorted.map(d => d.name),
+      datasets: [
+        { label: 'Corretas', data: sorted.map(d => d.ok), backgroundColor: '#22c55ecc', borderColor: '#22c55e', borderWidth: 1, borderRadius: 4 },
+        { label: 'Incorretas', data: sorted.map(d => d.err), backgroundColor: '#ef4444cc', borderColor: '#ef4444', borderWidth: 1, borderRadius: 4 }
+      ]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { color: '#8b8da0', font: { size: 11, family: 'DM Sans' }, usePointStyle: true, pointStyle: 'circle', padding: 16 } },
+        tooltip: tooltipStyle
+      },
+      scales: {
+        x: { stacked: true, grid: { color: '#1e2030' }, ticks: { color: '#55576a', font: { size: 11 } } },
+        y: { stacked: true, grid: { display: false }, ticks: { color: '#8b8da0', font: { size: 11, family: 'DM Sans' } } }
+      }
+    }
+  });
+}
+
+function renderAccTable() {
+  const tbody = document.getElementById('accTableBody');
+  const withReview = filteredData.filter(d =>
+    isAnswered(d.class_raiz_correta) || isAnswered(d.class_bot_correta) || d.correcao_raiz || d.correcao_bot
+  ).slice(0, 100);
+
+  document.getElementById('accTableCount').textContent = `${withReview.length} correcoes`;
+
+  if (withReview.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted)">Nenhuma revisao encontrada nos dados filtrados.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = withReview.map(d => {
+    const raizTag = isYes(d.class_raiz_correta) ? 'tag-green' : isNo(d.class_raiz_correta) ? 'tag-red' : '';
+    const raizLabel = isYes(d.class_raiz_correta) ? 'Sim' : isNo(d.class_raiz_correta) ? 'Nao' : '—';
+    const botTag = isYes(d.class_bot_correta) ? 'tag-green' : isNo(d.class_bot_correta) ? 'tag-red' : '';
+    const botLabel = isYes(d.class_bot_correta) ? 'Sim' : isNo(d.class_bot_correta) ? 'Nao' : '—';
+
+    return `<tr>
+      <td style="white-space:nowrap;color:var(--text-muted)">${d.data}</td>
+      <td style="font-family:'Sora',sans-serif;font-size:12px;font-weight:600">${d.session_id}</td>
+      <td><span class="tag tag-blue">${escapeHtml(d.motivo_raiz)}</span></td>
+      <td><span class="tag ${raizTag}">${raizLabel}</span></td>
+      <td style="color:${d.correcao_raiz ? 'var(--green)' : 'var(--text-muted)'};font-weight:${d.correcao_raiz ? '600' : '400'}">${escapeHtml(d.correcao_raiz) || '—'}</td>
+      <td><span class="tag tag-purple">${escapeHtml(d.motivo_bot)}</span></td>
+      <td><span class="tag ${botTag}">${botLabel}</span></td>
+      <td style="color:${d.correcao_bot ? 'var(--green)' : 'var(--text-muted)'};font-weight:${d.correcao_bot ? '600' : '400'}">${escapeHtml(d.correcao_bot) || '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
 // ─── RENDER ALL ───
 function renderAll() {
   renderKPIs();
@@ -900,6 +1395,10 @@ function renderAll() {
   renderTrend();
   renderMarcaTrend();
   renderTable();
+  // Also render accuracy if that tab is visible
+  if (document.getElementById('tab-accuracy').classList.contains('active')) {
+    renderAccuracy();
+  }
 }
 
 // ─── EVENT LISTENERS ───
@@ -908,9 +1407,16 @@ function renderAll() {
 
 document.getElementById('csatInput').addEventListener('input', renderCSATImpact);
 
-// ─── INIT: AUTO-LOAD FROM SHEETS ───
+// ─── INIT ───
 setStatus('amber', 'Conectando...');
 loadData();
+
+// Auto-refresh a cada 5 minutos
+setInterval(() => {
+  if (document.getElementById('sourceType').value === 'sheets') {
+    loadData();
+  }
+}, 5 * 60 * 1000);
 </script>
 </body>
 </html>
